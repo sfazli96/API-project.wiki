@@ -24,7 +24,7 @@
   // For example, you could use each of these slices specifically for the component you are dealing with on the frontend.
   reviews: {
     // When on a single spot, use the spot slice.
-    spot: {
+    allReviews: {
       [reviewId]: {
         reviewData,
         User: {
@@ -35,7 +35,7 @@
       optionalOrderedList: [],
     },
     // When on the user's reviews, use the user slice.
-    user: {
+    reviews: {
       [reviewId]: {
         reviewData,
         User: {

@@ -21,26 +21,35 @@
     },
   },
   // Again the idea here is two have separate slices for the different data responses you receive from your routes.
-  // For example, you could use each of these slices specifically for the component you are dealing with on the frontend.
-  reviews: {
-    // When on a single spot, use the spot slice.
-    allReviews: {
-      [reviewId]: {
-        reviewData,
-        User: {
-          userData,
-        },
-        ReviewImages: [imagesData],
+  // there are three slices: allReviews, reviews, and userSpecificReviews. The allReviews slice contains all reviews in the application, and the reviews slice contains reviews that are associated with a specific spot. The userSpecificReviews slice contains reviews that are specific to a user.
+  {
+  allReviews: {
+    [reviewId]: {
+      reviewData,
+      User: {
+        userData,
       },
-      optionalOrderedList: [],
+      ReviewImages: [imagesData],
     },
-    // When on the user's reviews, use the user slice.
-    reviews: {
+    optionalOrderedList: [],
+  },
+  reviews: {
+    [reviewId]: {
+      reviewData,
+      User: {
+        userData,
+      },
+      Spot: {
+        spotData,
+      },
+      ReviewImages: [imagesData],
+    },
+    optionalOrderedList: [],
+  },
+  userSpecificReviews: {
+    [userId]: {
       [reviewId]: {
         reviewData,
-        User: {
-          userData,
-        },
         Spot: {
           spotData,
         },
@@ -49,6 +58,7 @@
       optionalOrderedList: [],
     },
   },
+}
   bookings: {
     user: {
       [bookingId]: {
